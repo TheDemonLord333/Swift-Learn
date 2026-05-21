@@ -9,14 +9,20 @@ import SwiftUI
 
 struct ContentView: View {
     
-  @ObservedObject var viewModel =
-        ViewModel()
+    @ObservedObject var viewModel =
+    ViewModel()
     
     var body: some View {
+        
+        NavigationStack{
+        
         List {
-            ForEach(viewModel.topics, id: \.self) {topic in Text(topic.title)}
+            ForEach(viewModel.topics, id: \.self) {topic in NavigationLink(topic.title, destination: DetailView(topic: topic))
+            }
         }
+        .navigationTitle("Swift Lernen")
     }
+  }
 }
 
 #Preview {
